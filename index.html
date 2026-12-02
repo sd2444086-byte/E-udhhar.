@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769d2">
+<title>E-उधार</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--blue:#1769d2;--deep:#124fa3;--pale:#eef5ff;--ink:#18324f;--muted:#68798d;--line:#e1eaf5}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+body:before{content:"E";position:fixed;right:-20px;bottom:-95px;font-size:330px;font-weight:900;color:rgba(23,105,210,.035);pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:18px 14px 42px}
+.screen{display:none}.screen.active{display:block}
+.splash{min-height:100vh;display:flex;align-items:center;justify-content:center;background:white}
+.logo{width:82px;height:82px;border-radius:24px;background:linear-gradient(145deg,#2384f5,#1253ad);display:grid;place-items:center;color:white;font-size:28px;font-weight:800;box-shadow:0 12px 30px #1769d233;margin:auto}
+.brand{text-align:center;font-size:32px;font-weight:800;color:var(--blue);margin:14px 0 4px}.tag{text-align:center;color:var(--muted);font-size:14px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 28px #1c47700c;margin:18px 0}
+h1{font-size:24px;margin:0 0 7px}h2{font-size:19px;margin:0 0 14px}.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+label{display:block;font-size:14px;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:13px 12px;border:1px solid #d7e2ef;border-radius:11px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769d21a}
+button{border:0;border-radius:12px;padding:13px 17px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff;width:100%;margin-top:18px}.primary:active{background:var(--deep)}
+.secondary{background:var(--pale);color:var(--blue)}.linkbtn{background:none;color:var(--blue);padding:12px 4px}
+.install{background:#eaf3ff;color:var(--blue);border:1px solid #cfe2ff;width:100%;margin-top:10px}
+.center{text-align:center}.switch{margin-top:12px;text-align:center;color:var(--muted);font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 16px}
+.top .brandname{font-size:24px;font-weight:800;color:var(--blue)}
+.top button{padding:10px 12px}
+.business{font-size:23px;font-weight:800;margin:4px 0 5px}
+.metric-main{background:linear-gradient(130deg,#1769d2,#3889ee);color:white;border-radius:18px;padding:20px;margin:15px 0}
+.metric-main small{opacity:.9}.metric-main strong{display:block;font-size:30px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:white;border:1px solid var(--line);padding:15px;border-radius:15px}
+.metric span{display:block;color:var(--muted);font-size:13px}.metric b{display:block;font-size:21px;margin-top:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.actions button{flex:1;min-width:130px}
+.customer{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.customer:last-child{border-bottom:0}.customer small{display:block;color:var(--muted);margin-top:4px}
+.amount{font-weight:800;white-space:nowrap}.empty{color:var(--muted);text-align:center;padding:20px 5px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:30px}.panel{padding:28px}}
+</style>
+</head>
+<body>
+<section id="splash" class="screen splash active">
+ <div><div class="logo">E</div><div class="brand">E-उधार</div><div class="tag">आपके व्यवसाय का भरोसेमंद साथी</div></div>
+</section>
+<main>
+<section id="account" class="screen">
+ <div class="panel">
+  <div class="logo">E</div><div class="brand">E-उधार</div>
+  <h1 class="center" style="margin-top:22px">अपना अकाउंट बनाएं</h1>
+  <p class="sub center">अपने व्यवसाय का उधार हिसाब आसान बनाएं</p>
+  <form id="createForm">
+   <label>व्यवसाय का नाम *</label><input id="businessName" required placeholder="जैसे: राज किराना स्टोर">
+   <label>मालिक का नाम *</label><input id="ownerName" required placeholder="अपना नाम लिखें">
+   <label>मोबाइल नंबर *</label><input id="accountPhone" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर">
+   <label>व्यवसाय का प्रकार</label>
+   <select id="businessType"><option>किराना दुकान</option><option>कपड़े की दुकान</option><option>मेडिकल स्टोर</option><option>जनरल स्टोर</option><option>अन्य</option></select>
+   <button class="primary" type="submit">Create Account</button>
+  </form>
+  <div class="switch">पहले से अकाउंट है? <button class="linkbtn" id="showLogin">Login करें</button></div>
+  <button class="install" id="install1">📲 ऐप इंस्टॉल करें</button>
+  <p class="note">नोट: यह सरल संस्करण आपका डेटा इसी मोबाइल/ब्राउज़र में सेव करता है। यह ऑनलाइन अकाउंट या दूसरे फोन में डेटा सिंक नहीं करता।</p>
+ </div>
+</section>
+<section id="login" class="screen">
+ <div class="panel">
+  <div class="logo">E</div><div class="brand">E-उधार</div>
+  <h1 class="center" style="margin-top:22px">Login</h1><p class="sub center">अपने अकाउंट वाले मोबाइल नंबर से लॉगिन करें</p>
+  <form id="loginForm"><label>मोबाइल नंबर</label><input id="loginPhone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required placeholder="10 अंकों का मोबाइल नंबर"><button class="primary">Login करें</button></form>
+  <div class="switch">नया अकाउंट बनाना है? <button class="linkbtn" id="showCreate">Create Account</button></div>
+  <button class="install" id="install2">📲 ऐप इंस्टॉल करें</button>
+ </div>
+</section>
+<section id="dashboard" class="screen">
+ <div class="top"><div class="brandname">E-उधार</div><button class="secondary" id="logout">Logout</button></div>
+ <div class="panel">
+  <div class="business" id="dashBusiness">आपका व्यवसाय</div><div class="sub" id="dashOwner"></div>
+  <div class="metric-main"><small>कुल बकाया उधार</small><strong id="totalDue">₹0</strong></div>
+  <div class="grid">
+   <div class="metric"><span>पैसे चुका चुके</span><b id="paidTotal">₹0</b></div>
+   <div class="metric"><span>आज की वसूली</span><b id="todayPaid">₹0</b></div>
+   <div class="metric"><span>कुल ग्राहक</span><b id="totalCustomers">0</b></div>
+   <div class="metric"><span>बाकी ग्राहक</span><b id="pendingCustomers">0</b></div>
+  </div>
+  <div class="actions"><button class="primary" id="addCustomer">＋ नया ग्राहक जोड़ें</button><button class="install" id="install3">📲 ऐप इंस्टॉल करें</button></div>
+ </div>
+ <div class="panel"><h2>ग्राहकों का हिसाब</h2><div id="customerList"></div></div>
+ <p class="note">आपका डेटा इसी ब्राउज़र में सेव रहता है। ब्राउज़र का डेटा मिटाने पर रिकॉर्ड मिट सकते हैं।</p>
+</section>
+<section id="customerForm" class="screen">
+ <div class="top"><div class="brandname">नया ग्राहक</div><button class="secondary" id="backDash">← वापस</button></div>
+ <div class="panel">
+  <h1>ग्राहक की जानकारी</h1><p class="sub">सभी जानकारी भरकर WhatsApp संदेश तैयार करें।</p>
+  <form id="customerEntry">
+   <label>ग्राहक का नाम *</label><input id="custName" required placeholder="ग्राहक का नाम">
+   <label>मोबाइल नंबर *</label><input id="custPhone" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का WhatsApp नंबर">
+   <label>खरीदा गया सामान *</label><textarea id="custItems" rows="2" required placeholder="सामान का नाम लिखें"></textarea>
+   <label>उधार राशि (₹) *</label><input id="custAmount" type="number" min="1" step="1" required placeholder="जैसे: 500">
+   <label>जमा करने की आखिरी तारीख *</label><input id="custDate" type="date" required>
+   <button class="primary" type="submit">भेजें और WhatsApp खोलें</button>
+   <button class="secondary" type="button" id="cancelCustomer" style="width:100%;margin-top:10px">रद्द करें</button>
+  </form>
+  <p class="note">भेजें दबाने पर ग्राहक का रिकॉर्ड सेव होगा और WhatsApp में संदेश खुलेगा। WhatsApp में आपको Send बटन भी दबाना होगा।</p>
+ </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let account=read('eudhar_account',null), customers=read('eudhar_customers',[]);
+let deferredPrompt=null;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function dateToday(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dashboard(){
+ $('dashBusiness').textContent=account.business;$('dashOwner').textContent='मालिक: '+account.owner;
+ let pending=customers.filter(c=>!c.paid), paid=customers.filter(c=>c.paid);
+ $('totalDue').textContent=money(pending.reduce((s,c)=>s+Number(c.amount),0));
+ $('paidTotal').textContent=money(paid.reduce((s,c)=>s+Number(c.amount),0));
+ $('todayPaid').textContent=money(paid.filter(c=>c.paidDate===dateToday()).reduce((s,c)=>s+Number(c.amount),0));
+ $('totalCustomers').textContent=customers.length;$('pendingCustomers').textContent=pending.length;
+ const list=$('customerList');list.innerHTML='';
+ if(!customers.length){list.innerHTML='<div class="empty">अभी कोई ग्राहक नहीं जोड़ा गया है।</div>';return}
+ [...customers].reverse().forEach(c=>{
+  const div=document.createElement('div');div.className='customer';
+  const left=document.createElement('div');const name=document.createElement('b');name.textContent=c.name;const small=document.createElement('small');small.textContent=c.items+' • जमा तारीख: '+c.due;left.append(name,small);
+  const right=document.createElement('div');right.className='amount';right.textContent=money(c.amount)+(c.paid?' ✓':'');
+  div.append(left,right);list.append(div);
+ });
+}
+function installApp(){
+ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null})}
+ else alert('ऐप इंस्टॉल करने के लिए Chrome में ऊपर ⋮ मेन्यू खोलें और “Install app” या “Add to Home screen” चुनें। यह विकल्प वेबसाइट HTTPS पर खुलने पर दिखेगा।');
+}
+['install1','install2','install3'].forEach(id=>$(id).addEventListener('click',installApp));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+$('createForm').addEventListener('submit',e=>{
+ e.preventDefault();const phone=$('accountPhone').value.trim();
+ if(!/^[0-9]{10}$/.test(phone)){alert('सही 10 अंकों का मोबाइल नंबर लिखें।');return}
+ account={business:$('businessName').value.trim(),owner:$('ownerName').value.trim(),phone,type:$('businessType').value};
+ save('eudhar_account',account);customers=read('eudhar_customers',[]);dashboard();show('dashboard');
+});
+$('showLogin').onclick=()=>show('login');$('showCreate').onclick=()=>show('account');
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const a=read('eudhar_account',null);if(!a){alert('पहले Create Account बनाएं।');show('account');return}if($('loginPhone').value.trim()!==a.phone){alert('यह मोबाइल नंबर इस ब्राउज़र में बने अकाउंट से मेल नहीं खाता।');return}account=a;customers=read('eudhar_customers',[]);dashboard();show('dashboard')});
+$('logout').onclick=()=>show('login');
+$('addCustomer').onclick=()=>show('customerForm');$('backDash').onclick=()=>show('dashboard');$('cancelCustomer').onclick=()=>{$('customerEntry').reset();show('dashboard')};
+$('customerEntry').addEventListener('submit',e=>{
+ e.preventDefault();const phone=$('custPhone').value.trim();if(!/^[0-9]{10}$/.test(phone)){alert('ग्राहक का सही 10 अंकों का मोबाइल नंबर लिखें।');return}
+ const c={id:Date.now(),name:$('custName').value.trim(),phone,items:$('custItems').value.trim(),amount:Number($('custAmount').value),due:$('custDate').value,paid:false};
+ customers.push(c);save('eudhar_customers',customers);dashboard();
+ const d=new Date(c.due+'T00:00:00').toLocaleDateString('hi-IN');
+ const msg=`नमस्ते ${c.name} जी,\nआपने ${account.business} से ये सामान लिया है: ${c.items}\nकुल उधार राशि: ₹${c.amount}\nकृपया ${d} तक जमा कर दें।\nधन्यवाद!\n${account.business}`;
+ $('customerEntry').reset();show('dashboard');
+ window.location.href='https://wa.me/91'+phone+'?text='+encodeURIComponent(msg);
+});
+setTimeout(()=>{if(account){customers=read('eudhar_customers',[]);dashboard();show('dashboard')}else show('account')},1000);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
