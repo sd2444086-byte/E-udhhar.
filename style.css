@@ -1,0 +1,407 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #1769d2;
+  --dark-blue: #124c9b;
+  --light-blue: #edf5ff;
+  --text: #243247;
+  --muted: #718096;
+  --white: #ffffff;
+  --border: #e6edf5;
+}
+
+body {
+  font-family: Arial, "Noto Sans Devanagari", sans-serif;
+  background: #ffffff;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Splash */
+#splash {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #fff;
+  text-align: center;
+}
+
+#splash.active {
+  display: flex;
+}
+
+.splash-logo, .brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2587ed, #124c9b);
+  color: white;
+  font-weight: 800;
+  border-radius: 19px;
+}
+
+.splash-logo {
+  width: 82px;
+  height: 82px;
+  font-size: 48px;
+  margin-bottom: 15px;
+  box-shadow: 0 10px 25px #1769d233;
+}
+
+#splash h1 {
+  color: var(--dark-blue);
+  font-size: 32px;
+}
+
+#splash p {
+  margin-top: 9px;
+  color: var(--muted);
+}
+
+/* Account */
+#accountScreen {
+  padding: 25px 15px;
+  background:
+    radial-gradient(circle at 95% 5%, #e8f3ff 0, transparent 30%),
+    #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--dark-blue);
+  font-size: 25px;
+  font-weight: 800;
+  margin: 10px auto 25px;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  font-size: 25px;
+  border-radius: 12px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 27px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 12px 40px #183b6810;
+}
+
+.form-card h2 {
+  font-size: 24px;
+  color: var(--dark-blue);
+}
+
+.subheading {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0 23px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 17px 0 8px;
+}
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  background: #fbfdff;
+  border: 1px solid #dce5f0;
+  border-radius: 11px;
+  outline: none;
+  color: var(--text);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1769d21a;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.primary-btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #2382ed, #1455ae);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 5px 14px #1769d226;
+}
+
+#accountSubmit {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.switch-text {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+.switch-text button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Dashboard */
+#dashboard {
+  background:
+    radial-gradient(circle at 100% 0%, #eff7ff 0, transparent 28%),
+    #fff;
+}
+
+.topbar {
+  padding: 22px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  background: #ffffffed;
+}
+
+.small-brand {
+  justify-content: flex-start;
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.small-brand .brand-icon {
+  width: 31px;
+  height: 31px;
+  font-size: 20px;
+}
+
+.topbar h2 {
+  font-size: 22px;
+  color: var(--dark-blue);
+}
+
+.topbar p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.install-btn {
+  border: 1px solid #c9ddf7;
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--dark-blue);
+  background: #f1f7ff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 28px 5%;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  color: var(--text);
+}
+
+.welcome p, .customer-heading p {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0 38px;
+}
+
+.stat-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 5px 20px #183b6809;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-card h2 {
+  color: var(--dark-blue);
+  font-size: 26px;
+  margin-top: 13px;
+}
+
+.main-stat {
+  background: linear-gradient(135deg, #edf6ff, #fff);
+  border-color: #cfe3ff;
+}
+
+.customer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.customer-heading h2 {
+  font-size: 21px;
+}
+
+.add-btn {
+  white-space: nowrap;
+}
+
+.customer-list {
+  display: grid;
+  gap: 13px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 15px;
+  border: 1px dashed #cbd8e8;
+  border-radius: 17px;
+  background: #fbfdff;
+}
+
+.empty-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Customer form */
+#customerScreen {
+  padding: 25px 15px;
+  background: #f8fbff;
+}
+
+.customer-form-wrap {
+  max-width: 540px;
+  margin: auto;
+}
+
+.back-btn {
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font-weight: 700;
+  padding: 8px 0 18px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+.cancel-btn {
+  border: 1px solid #dce5f0;
+  background: #fff;
+  color: var(--text);
+  border-radius: 11px;
+  padding: 14px;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h2 {
+    font-size: 22px;
+  }
+
+  .topbar {
+    padding: 17px 4%;
+  }
+
+  .topbar h2 {
+    font-size: 18px;
+  }
+
+  .install-btn {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .dashboard-content {
+    padding: 23px 4%;
+  }
+
+  .customer-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-card {
+    padding: 21px;
+  }
+}
