@@ -1,119 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="E-उधार - आपके व्यवसाय का भरोसेमंद साथी">
-  <title>E-उधार | आपके व्यवसाय का भरोसेमंद साथी</title>
+  <meta name="theme-color" content="#176b4a">
+
+  <title>E उधार</title>
 
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
-  <!-- Splash Screen -->
-  <section id="splash" class="screen active">
-    <div class="splash-logo">E</div>
-    <h1>E-उधार</h1>
-    <p>आपके व्यवसाय का भरोसेमंद साथी</p>
-  </section>
+  <main class="app">
 
-  <!-- Create Account Screen -->
-  <section id="accountScreen" class="screen">
-    <div class="brand">
-      <span class="brand-icon">E</span>
-      <span>E-उधार</span>
-    </div>
+    <!-- CREATE ACCOUNT -->
+    <section id="accountPage" class="page">
+      <div class="logo">E <span>उधार</span></div>
+      <p class="tagline">आपके कारोबार का भरोसेमंद साथी</p>
 
-    <div class="form-card">
-      <h2 id="accountHeading">अपना अकाउंट बनाएँ</h2>
-      <p class="subheading">उधार का हिसाब अब आसान</p>
+      <div class="form-box">
+        <h1>अपना अकाउंट बनाएँ</h1>
+        <p>अपने व्यवसाय की जानकारी भरें</p>
 
-      <form id="accountForm">
-        <label for="businessName">व्यवसाय का नाम</label>
-        <input id="businessName" type="text"
-          placeholder="जैसे: अपना व्यवसाय" required>
+        <form id="accountForm">
 
-        <label for="ownerName">मालिक का नाम</label>
-        <input id="ownerName" type="text"
-          placeholder="अपना नाम लिखें" required>
+          <label>व्यवसाय का नाम</label>
+          <input id="businessName" type="text"
+            placeholder="व्यवसाय का नाम" required>
 
-        <label for="ownerMobile">मोबाइल नंबर</label>
-        <input id="ownerMobile" type="tel"
-          inputmode="numeric" maxlength="10"
-          placeholder="10 अंकों का मोबाइल नंबर" required>
+          <label>मालिक का नाम</label>
+          <input id="ownerName" type="text"
+            placeholder="आपका नाम">
 
-        <label for="businessType">व्यवसाय का प्रकार</label>
-        <select id="businessType" required>
-          <option value="">चुनें</option>
-          <option>किराना दुकान</option>
-          <option>कपड़े की दुकान</option>
-          <option>जनरल स्टोर</option>
-          <option>अन्य व्यवसाय</option>
-        </select>
+          <label>मोबाइल नंबर</label>
+          <input id="ownerMobile" type="tel"
+            inputmode="numeric" maxlength="10"
+            placeholder="10 अंकों का नंबर" required>
 
-        <button type="submit" id="accountSubmit" class="primary-btn">
-          Create Account
-        </button>
-      </form>
-
-      <p class="switch-text">
-        पहले से अकाउंट है?
-        <button type="button" id="loginToggle">Login करें</button>
-      </p>
-    </div>
-  </section>
-
-  <!-- Dashboard -->
-  <section id="dashboard" class="screen">
-    <header class="topbar">
-      <div>
-        <div class="brand small-brand">
-          <span class="brand-icon">E</span>
-          <span>E-उधार</span>
-        </div>
-        <h2 id="dashboardBusiness">आपका व्यवसाय</h2>
-        <p id="dashboardOwner"></p>
+          <button type="submit">अकाउंट बनाएँ →</button>
+        </form>
       </div>
+    </section>
 
-      <button id="installBtn" class="install-btn" type="button">
-        <span>↓</span> Install App
-      </button>
-    </header>
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="page hidden">
 
-    <main class="dashboard-content">
+      <header class="header">
+        <div class="logo">E <span>उधार</span></div>
+        <button id="settingsBtn" class="settings">⚙</button>
+      </header>
+
       <div class="welcome">
-        <h2>नमस्ते! आपका स्वागत है 👋</h2>
-        <p>आज अपने व्यवसाय का हिसाब देखें।</p>
+        <p>नमस्ते 👋</p>
+        <h1 id="shopTitle">आपका व्यवसाय</h1>
+        <span>आज का हिसाब-किताब</span>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card main-stat">
-          <span>कुल बकाया उधार</span>
+      <div class="stats">
+
+        <div class="stat main-stat">
+          <p>कुल बकाया उधार</p>
           <h2 id="totalDue">₹0</h2>
+          <small>ग्राहकों से लेना बाकी</small>
         </div>
 
-        <div class="stat-card">
-          <span>पैसे चुका चुके</span>
-          <h2 id="paidCustomers">0</h2>
-        </div>
-
-        <div class="stat-card">
-          <span>आज की वसूली</span>
-          <h2 id="todayCollection">₹0</h2>
-        </div>
-
-        <div class="stat-card">
-          <span>कुल ग्राहक</span>
+        <div class="stat">
+          <p>कुल ग्राहक</p>
           <h2 id="totalCustomers">0</h2>
         </div>
 
-        <div class="stat-card">
-          <span>बाकी ग्राहक</span>
-          <h2 id="remainingCustomers">0</h2>
+        <div class="stat">
+          <p>आज की वसूली</p>
+          <h2 id="todayCollection">₹0</h2>
         </div>
+
+        <div class="stat">
+          <p>पैसे चुका चुके</p>
+          <h2 id="paidCustomers">0</h2>
+        </div>
+
+        <div class="stat">
+          <p>बाकी ग्राहक</p>
+          <h2 id="pendingCustomers">0</h2>
+        </div>
+
       </div>
 
       <div class="customer-heading">
@@ -121,67 +92,62 @@
           <h2>ग्राहक सूची</h2>
           <p>अपने सभी ग्राहकों का हिसाब रखें</p>
         </div>
-        <button id="addCustomerBtn" class="primary-btn add-btn">
-          + नया ग्राहक
-        </button>
+
+        <button id="addCustomerBtn">＋ नया ग्राहक</button>
       </div>
 
       <div id="customerList" class="customer-list">
-        <div class="empty-state">
-          <div class="empty-icon">👥</div>
+        <div class="empty">
+          <div>♧</div>
           <h3>अभी कोई ग्राहक नहीं है</h3>
           <p>नया ग्राहक जोड़कर शुरुआत करें।</p>
         </div>
       </div>
-    </main>
-  </section>
 
-  <!-- Add Customer Screen -->
-  <section id="customerScreen" class="screen">
-    <div class="customer-form-wrap">
-      <button type="button" id="backDashboard" class="back-btn">
-        ← वापस Dashboard
-      </button>
+    </section>
 
-      <div class="form-card">
-        <h2>नया ग्राहक जोड़ें</h2>
-        <p class="subheading">ग्राहक के उधार की जानकारी भरें</p>
+    <!-- ADD CUSTOMER -->
+    <section id="customerPage" class="page hidden">
+
+      <header class="header">
+        <button id="backBtn" class="back">← वापस</button>
+        <h2>नया ग्राहक</h2>
+      </header>
+
+      <div class="form-box">
+        <h1>ग्राहक का विवरण</h1>
 
         <form id="customerForm">
-          <label for="customerName">ग्राहक का नाम</label>
+
+          <label>ग्राहक का नाम</label>
           <input id="customerName" type="text"
             placeholder="ग्राहक का नाम" required>
 
-          <label for="customerMobile">मोबाइल नंबर</label>
+          <label>मोबाइल नंबर</label>
           <input id="customerMobile" type="tel"
             inputmode="numeric" maxlength="10"
-            placeholder="10 अंकों का नंबर" required>
+            placeholder="मोबाइल नंबर" required>
 
-          <label for="customerItems">खरीदे गए सामान</label>
-          <textarea id="customerItems"
-            placeholder="सामान का नाम लिखें" required></textarea>
+          <label>सामान का विवरण</label>
+          <input id="customerItem" type="text"
+            placeholder="कौन-सा सामान लिया?" required>
 
-          <label for="customerAmount">उधार की राशि (₹)</label>
+          <label>उधार की राशि (₹)</label>
           <input id="customerAmount" type="number"
-            min="1" step="0.01" placeholder="राशि लिखें" required>
+            min="1" step="0.01"
+            placeholder="राशि" required>
 
-          <label for="dueDate">पैसे जमा करने की तारीख</label>
+          <label>जमा करने की तारीख</label>
           <input id="dueDate" type="date" required>
 
-          <div class="form-actions">
-            <button type="submit" class="primary-btn">
-              भेजें
-            </button>
-            <button type="button" id="cancelCustomer"
-              class="cancel-btn">
-              रद्द करें
-            </button>
-          </div>
+          <button type="submit">ग्राहक सेव करें</button>
+
         </form>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <script src="script.js" defer></script>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
