@@ -343,3 +343,28 @@ button {
     width: 100%;
   }
 }
+
+/* INSTALL APP BUTTON */
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, #176b45, #239b68);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(23, 107, 69, 0.18);
+}
+
+.install-btn.hidden {
+  display: none !important;
+}
+
+.install-btn:active {
+  transform: scale(0.97);
+}
