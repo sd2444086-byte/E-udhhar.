@@ -1,12 +1,14 @@
 
-const CACHE_NAME = "e-udhar-v1";
+const CACHE_NAME = "e-udhar-v2";
 
 const FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -33,24 +35,37 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).catch(async () => {
+        return await caches.match("./index.html");
+      })
+    );
+    return;
+  }
 
   event.respondWith(
-    caches.match(event.request).then(cached => {
+    caches.match(request).then(cached => {
       if (cached) return cached;
 
-      return fetch(event.request).then(response => {
+      return fetch(request).then(response => {
         if (response.ok) {
           const copy = response.clone();
 
           caches.open(CACHE_NAME).then(cache => {
-            cache.put(event.request, copy);
+            cache.put(request, copy);
           });
         }
 
         return response;
-      }).catch(() => {
-        return caches.match("./index.html");
       });
     })
   );
